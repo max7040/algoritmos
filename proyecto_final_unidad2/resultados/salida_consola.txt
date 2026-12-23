@@ -1,0 +1,61 @@
+=====================================================
+  ROBOTS DE ALMACEN SIN CHOQUES  (ADA - Unidad II)
+=====================================================
+Almacen 14x35 | celdas transitables: 208 | puntos de recogida: 138 | estaciones: 5 | estacionamientos: 17
+
+[DEMO] 8 robots, 40 pedidos, asignacion: flujo_costo_minimo
+  Olas de trabajo ........................ 5
+  SIN coordinacion: tiempo 336 ticks, CHOQUES: 20
+  CON coordinacion: tiempo 336 ticks, choques: 0
+  Costo para evitar choques ............. +0.0% de tiempo
+  Intentos Las Vegas (total) ............ 5 en 5 olas
+  Estados expandidos por A* ............. 8549
+  Tiempo de calculo de rutas ............ 4.62 ms
+
+[ASIGNACION] mismo dia, distintos metodos
+  metodo               costo(pasos)  tiempo turno  operaciones
+  voraz                        1704           325          320
+  flujo_costo_minimo           1682           336        15540
+  backtracking                 1682           318       473777
+
+[MONTE CARLO] 200 dias simulados x 60 pedidos/dia, limite del turno: 700 ticks
+  robots  tiempo medio   desv   min   max  P(<=limite)  choques evitados/dia
+       2        1886.2   83.6  1664  2126         0.0%               6.7
+       4        1015.2   46.4   916  1114         0.0%              18.4
+       6         670.5   37.6   573   766        77.5%              26.6
+       8         503.7   29.7   427   591       100.0%              34.9
+      10         359.2   28.6   273   431       100.0%              44.3
+      12         252.7   21.6   210   314       100.0%              53.1
+      14         214.7   13.3   192   267       100.0%              62.8
+      16         172.8    7.3   158   203       100.0%              74.8
+
+[BENCHMARK] asignacion (n robots = n pedidos, costos al azar)
+   n   voraz(us)   flujo(us)  backtr(us)   ops flujo    ops backtr  brecha voraz  flujo=optimo
+   2        0.23        2.46        0.46          73             5         7.9%            si
+   3        0.24        4.12        0.58         235            13        14.4%            si
+   4        0.28        7.11        1.05         560            39        22.8%            si
+   5        0.34       11.09        2.44        1084           118        24.5%            si
+   6        0.42       13.79        8.22        1889           426        36.1%            si
+   7        0.52       17.54       22.22        3010          1228        29.1%            si
+   8        0.78       26.27       74.33        4556          4338        41.2%            si
+   9        0.78       33.38      185.78        6431         10809        36.5%            si
+  10        0.89       42.52      840.72        9153         51220        54.4%            si
+
+[BENCHMARK] planificador A* espacio-tiempo
+  escenario  celdas  robots   ms/ola   estados/ola  intentos LV/ola
+  robots       208       2     0.18           198             1.00
+  robots       208       4     0.43           669             1.00
+  robots       208       6     0.64           872             1.00
+  robots       208       8     1.11          1685             1.00
+  robots       208      10     1.22          1855             1.00
+  robots       208      12     1.41          2079             1.00
+  robots       208      14     1.79          2836             1.00
+  robots       208      16     2.11          3483             1.00
+  tamano        68       7     0.65          1071             1.00
+  tamano       112       8     0.56           793             1.00
+  tamano       208       8     1.14          1685             1.00
+  tamano       331       8     1.05          1261             1.00
+  tamano       483       8     1.63          2081             1.00
+  tamano       662       8     2.99          4020             1.00
+
+Listo: abre visor/index.html en el navegador para ver la simulacion.

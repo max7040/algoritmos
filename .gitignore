@@ -1,0 +1,9 @@
+*.exe
+*.o
+*.pyc
+__pycache__/
+*.rar
+*.zip
+~$*
+exposicion/
+proyecto_final_unidad2/presentacion/

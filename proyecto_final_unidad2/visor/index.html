@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots de almacén sin choques — ADA Unidad II</title>
+<style>
+  :root {
+    --surface-0: #f4f5f7;
+    --surface-1: #ffffff;
+    --border: #e2e4e9;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #ececec;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+    --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+    --critical: #d92d20;
+    --warning: #f2a600;
+    --good: #008a17;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--surface-0); color: var(--text-primary); }
+  header { padding: 22px 32px 10px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; color: var(--text-secondary); font-size: 14px; }
+  main { padding: 0 32px 40px; max-width: 1500px; }
+  .panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .panel h2 { font-size: 17px; margin: 0 0 4px; }
+  .panel .sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; }
+  .controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { background: #f0f2f5; }
+  button.activo { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+  .grupo { display: inline-flex; }
+  .grupo button { border-radius: 0; margin-left: -1px; }
+  .grupo button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .grupo button:last-child { border-radius: 0 8px 8px 0; }
+  label.peq { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+  #linea { flex: 1; min-width: 200px; }
+  .vistas { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .vistas.una { grid-template-columns: 1fr; }
+  .vista h3 { font-size: 18px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .vista h3 .estado { font-weight: 400; font-size: 13px; color: var(--text-secondary); }
+  .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .dato { background: var(--surface-0); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  .dato span { display: block; font-size: 13px; color: var(--text-secondary); }
+  .dato b { font-size: 28px; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dato.mal { background: #fdecea; border-color: #f3b8b3; } .dato.mal b { color: var(--critical); }
+  .dato.bien { background: #e8f5ea; border-color: #b5dbbb; } .dato.bien b { color: var(--good); }
+  .vista canvas { width: 100%; border-radius: 8px; display: block; background: #e9ecef; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+  .leyenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 1000px) { .vistas { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Robots de almacén sin choques</h1>
+  <p>Simulador del proyecto final, Unidad II, Análisis y Diseño de Algoritmos</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Simulación del turno</h2>
+    <p class="sub" id="subSim"></p>
+    <div class="controles">
+      <button id="btnPlay">▶ Reproducir</button>
+      <button id="btnAtras">⏮ −1</button>
+      <button id="btnAdelante">+1 ⏭</button>
+      <input type="range" id="linea" min="0" value="0" step="0.01">
+      <label class="peq">Velocidad <input type="range" id="vel" min="1" max="30" value="6"> <span id="velTxt">6</span> ticks/s</label>
+    </div>
+    <div class="controles">
+      <div class="grupo" id="grupoVista">
+        <button data-v="libre" class="activo">Sin coordinación</button>
+        <button data-v="coord">Con coordinación</button>
+        <button data-v="ambas">Lado a lado</button>
+      </div>
+      <label class="peq"><input type="checkbox" id="chkRutas" checked> Mostrar ruta planeada</label>
+      <label class="peq"><input type="checkbox" id="chkEstela" checked> Estela</label>
+    </div>
+    <div class="vistas" id="vistas">
+      <div class="vista" id="vistaLibre">
+        <h3>Sin coordinación <span class="estado" id="notaLibre"></span></h3>
+        <div class="datos" id="estLibre"></div>
+        <canvas id="cvLibre"></canvas>
+      </div>
+      <div class="vista" id="vistaCoord">
+        <h3>Con coordinación <span class="estado" id="notaCoord"></span></h3>
+        <div class="datos" id="estCoord"></div>
+        <canvas id="cvCoord"></canvas>
+      </div>
+    </div>
+    <div class="leyenda">
+      <span><i style="background:#2b2f36"></i>Pared</span>
+      <span><i style="background:#c9a46c"></i>Estantería</span>
+      <span><i style="background:#cfe9d6;border:1px solid #008a17"></i>E: estación de entrega</span>
+      <span><i style="background:#dfe6f0;border:1px solid #8a9ab0"></i>P: estacionamiento</span>
+      <span><i style="background:#f47230"></i>Pedido esperando / cargado</span>
+      <span><i style="background:transparent;border:2px solid var(--warning);border-radius:50%"></i>Robot esperando (cede el paso)</span>
+      <span><i style="background:var(--critical);border-radius:50%"></i>Choque</span>
+    </div>
+  </section>
+</main>
+<script src="datos.js"></script>
+<script src="visor.js"></script>
+</body>
+</html>
