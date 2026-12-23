@@ -1,18 +1,4 @@
 // asignacion.hpp
-// ¿Qué robot atiende qué pedido?  Tres formas de resolverlo:
-//
-//  1. VORAZ: cada pedido (en orden de llegada) toma el robot libre más cercano.
-//     Rápido, O(k·n), pero no garantiza el óptimo.
-//  2. FLUJO DE COSTO MÍNIMO: se arma una red
-//        fuente -> robots -> pedidos -> sumidero   (capacidad 1 en cada arista)
-//     y se envía el flujo máximo con el menor costo total. Cada unidad de flujo
-//     es "un robot atiende un pedido". Los caminos de aumento se buscan con
-//     BELLMAN-FORD porque el grafo residual tiene costos negativos.
-//     Óptimo. O(k · V · E).
-//  3. BACKTRACKING con poda (ramificación y acotación): prueba asignaciones
-//     y corta las ramas cuyo costo parcial ya supera al mejor encontrado.
-//     Óptimo pero exponencial: solo sirve para pocos robots. Se usa para
-//     COMPROBAR que el flujo da el óptimo.
 //
 // costo[i][j] = costo (pasos) de que el robot i atienda el pedido j.
 // Se exige k = #pedidos <= n = #robots.

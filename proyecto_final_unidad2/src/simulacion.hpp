@@ -1,12 +1,4 @@
 // simulacion.hpp
-// Un "día" de trabajo: llegan pedidos y se atienden por OLAS.
-// En cada ola: se toman los siguientes pedidos (uno por robot como máximo),
-// se asignan a robots y se planean las rutas sin choques. Cuando todos los
-// robots vuelven a su estacionamiento empieza la siguiente ola.
-//
-// Monte Carlo: se simulan muchos días con pedidos aleatorios para estimar,
-// para cada cantidad de robots, el tiempo esperado del turno y la
-// probabilidad de terminar antes de un límite.
 #pragma once
 #include <chrono>
 #include <cmath>

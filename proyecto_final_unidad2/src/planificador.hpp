@@ -1,18 +1,4 @@
 // planificador.hpp
-// Planificación de rutas SIN CHOQUES para varios robots a la vez.
-//
-// Idea central: el grafo del almacén se "estira" en el tiempo. Un estado ya no
-// es solo una celda, sino el par (celda, instante t). Desde (c, t) se puede ir a
-// (vecino, t+1) o ESPERAR en (c, t+1). Así un robot puede esquivar a otro
-// desviándose o esperando.
-//
-//  - A* espacio-tiempo: búsqueda informada sobre ese grafo; la heurística es la
-//    distancia BFS real a la meta (admisible y consistente).
-//  - Tabla de reservas: los robots se planean uno por uno (por prioridad) y cada
-//    uno reserva sus (celda, t) y sus movimientos; los siguientes los evitan.
-//  - Las Vegas: si un orden de prioridades no encuentra plan dentro del
-//    horizonte, se baraja el orden al azar y se reintenta. El resultado siempre
-//    es correcto (sin choques); lo aleatorio es cuántos intentos se necesitan.
 #pragma once
 #include <numeric>
 #include <random>

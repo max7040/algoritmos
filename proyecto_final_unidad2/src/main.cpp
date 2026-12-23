@@ -1,13 +1,4 @@
 // main.cpp — Robots de almacén sin choques
-// Proyecto final, Unidad II — Análisis y Diseño de Algoritmos (SIS214)
-//
-// Compilar (desde la carpeta del proyecto):
-//   g++ -O2 -std=c++17 src/main.cpp -o almacen
-// Ejecutar:
-//   ./almacen                  (demo + Monte Carlo + benchmark)
-//   ./almacen demo             (solo la demo, rápido)
-// Opciones: --robots N  --pedidos M  --semilla S  --metodo voraz|flujo|backtracking
-//           --dias D  --limite T
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
